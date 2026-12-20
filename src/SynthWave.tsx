@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing } from 'react-native';
-import { Row } from 'rn-propy-wind';
+import { Row, type ColorValue } from 'rn-propy-wind';
 import { usePropyTheme } from './theme';
 
-export interface SynthWaveProps { active: boolean; bars?: number; height?: number; barWidth?: number; color?: string; /** 0.5..2, faster bars at higher pitch */ speed?: number }
+export interface SynthWaveProps { active: boolean; bars?: number; height?: number; barWidth?: number; color?: ColorValue; /** 0.5..2, faster bars at higher pitch */ speed?: number }
 
 /** Animated equaliser bars for TTS / voice / recording states. */
 export function SynthWave({ active, bars = 5, height = 28, barWidth = 4, color, speed = 1 }: SynthWaveProps) {
@@ -18,7 +18,7 @@ export function SynthWave({ active, bars = 5, height = 28, barWidth = 4, color, 
     loops.forEach((l) => l.start()); return () => loops.forEach((l) => l.stop());
   }, [active, speed, vals]);
   return (
-    <Row itemsCenter gap={1} h={`${height}px`}>
+    <Row itemsCenter gap="1" h={`${height}px`}>
       {vals.map((v, i) => <Animated.View key={i} style={{ width: barWidth, height, borderRadius: barWidth, backgroundColor: color ?? t.primary, transform: [{ scaleY: v }] }} />)}
     </Row>
   );

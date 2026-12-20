@@ -41,11 +41,11 @@ export function Calendar({ selected, onDayPress, minDate, maxDate, initialMonth,
   const shift = (n: number) => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + n, 1));
   const today = toISODate(new Date());
   return (
-    <Col gap={2}>
-      <Row itemsCenter justifyBetween px={2}>
-        <TouchableBox p={2} onPress={() => shift(-1)}><Text fontSize={18} color={t.text}>‹</Text></TouchableBox>
+    <Col gap="2">
+      <Row itemsCenter justifyBetween px="2">
+        <TouchableBox p="2" onPress={() => shift(-1)}><Text fontSize={18} color={t.text}>‹</Text></TouchableBox>
         <Text bold fontSize={15} color={t.text}>{months[cursor.getMonth()]} {cursor.getFullYear()}</Text>
-        <TouchableBox p={2} onPress={() => shift(1)}><Text fontSize={18} color={t.text}>›</Text></TouchableBox>
+        <TouchableBox p="2" onPress={() => shift(1)}><Text fontSize={18} color={t.text}>›</Text></TouchableBox>
       </Row>
       <Row>{wd.map((w) => <Text key={w} flex1 textCenter fontSize={11} color={t.muted}>{w}</Text>)}</Row>
       {Array.from({ length: cells.length / 7 }, (_, r) => (

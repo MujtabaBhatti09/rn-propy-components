@@ -12,7 +12,7 @@ export interface NotFoundProps extends BoxProps {
 /** Empty / not-found state. */
 export function NotFound({ title = 'Nothing here', message, icon, action, ...rest }: NotFoundProps) {
   return (
-    <Box flex1 itemsCenter justifyCenter gap={2} p={6} {...rest}>
+    <Box flex1 itemsCenter justifyCenter gap="2" p="6" {...rest}>
       {icon}
       <Text bold fontSize={16}>{title}</Text>
       {message ? <Text textCenter color="slate.500" fontSize={13}>{message}</Text> : null}

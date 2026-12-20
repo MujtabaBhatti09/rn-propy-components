@@ -14,7 +14,7 @@ Every colour comes from one theme. Wrap your app once:
 ```
 Keys: `primary primaryLight danger success warning text muted placeholder surface inputBg border errorBg fontFamily boldFontFamily radius`.
 
-> rn-propy-wind note: numeric `w/h/size` are spacing **tokens** (`w={20}` = 80px). Use `"20px"` for raw pixels.
+> rn-propy-wind note: numeric `w/h/size` are spacing **tokens** (`w="20"` = 80px). Use `"20px"` for raw pixels.
 
 ---
 
@@ -76,7 +76,7 @@ toast.success('Saved'); toast.error('Failed', 'Network'); useToast().show({ mess
 
 ## Media & cards
 ```tsx
-<Carousel data={banners} height={180} autoPlay pagination="dots|bars" renderItem={b => <SmartImage source={b.url} style={{flex:1,borderRadius:16}}/>} itemWidth={300} gap={12} />
+<Carousel data={banners} height={180} autoPlay pagination="dots|bars" renderItem={b => <SmartImage source={b.url} style={{flex:1,borderRadius:16}}/>} itemWidth={300} gap="12" />
 <HorizontalSection title="Animals" actionLabel="See all" data={animals} renderItem={a => <MediaCard width={160} image={a.img} title={a.name}/>} />
 <MasonryGrid images={urls} columns={2} onImagePress={(u,i)=>open(i)} />
 <CollapsibleHeader header={<Banner/>} minHeight={270}>…</CollapsibleHeader>

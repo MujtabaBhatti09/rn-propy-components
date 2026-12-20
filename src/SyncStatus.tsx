@@ -23,7 +23,7 @@ export function SyncStatus({ syncing, pending = 0, lastSyncedLabel, error, onPre
     : labels.synced ?? `Synced${lastSyncedLabel ? ` · ${lastSyncedLabel}` : ''}`;
   return (
     <TouchableBox disabled={!onPress || syncing} onPress={onPress} activeOpacity={0.8}>
-      <Row itemsCenter gap={2} px={3} py={2} rounded="lg" bg={t.inputBg}>
+      <Row itemsCenter gap="2" px="3" py="2" rounded="lg" bg={t.inputBg}>
         {syncing ? <ActivityIndicator size="small" color={color} /> : <Row w="8px" h="8px" rounded="full" bg={color} />}
         <Text flex1 fontSize={12} color={t.text}>{text}</Text>
         {onPress && !syncing && state !== 'synced' ? <Text fontSize={12} bold color={color}>Sync</Text> : null}

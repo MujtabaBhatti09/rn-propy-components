@@ -35,11 +35,11 @@ export function ImagePickerField({ value, onChange, onPick, max = 5, maxSize, on
   };
   const w = `${(100 / columns).toFixed(4)}%`;
   return (
-    <Col gap={2}>
+    <Col gap="2">
       {label ? <Label label={label} required={required} hint={`${value.length}/${max}`} /> : null}
       <Row flexWrap style={{ marginHorizontal: -4 }}>
         {value.map((f, i) => (
-          <Box key={f.uri + i} w={w as any} p={1}>
+          <Box key={f.uri + i} w={w as any} p="1">
             <TouchableBox onPress={() => setPreview(f)} rounded="lg" overflow="hidden" bg={t.inputBg} style={{ aspectRatio: 1 }}>
               <Image source={{ uri: f.uri }} style={{ width: '100%', height: '100%' }} />
               <TouchableBox absolute style={{ top: 4, right: 4 }} w="22px" h="22px" rounded="full" bg="rgba(0,0,0,0.6)" itemsCenter justifyCenter
@@ -50,7 +50,7 @@ export function ImagePickerField({ value, onChange, onPick, max = 5, maxSize, on
           </Box>
         ))}
         {remaining > 0 && (
-          <Box w={w as any} p={1}>
+          <Box w={w as any} p="1">
             <TouchableBox onPress={add} rounded="lg" border={1.5} borderColor={t.primary} itemsCenter justifyCenter bg={t.primaryLight} style={{ aspectRatio: 1, borderStyle: 'dashed' }}>
               <Text fontSize={22} color={t.primary}>＋</Text>
               <Text fontSize={11} color={t.primary}>{addLabel} ({remaining})</Text>

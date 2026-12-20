@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, BoxProps, Row, Text, TextComponentProps, TouchableBox } from 'rn-propy-wind';
+import { Box, BoxProps, Row, Text, TextComponentProps, TouchableBox, type ColorValue } from 'rn-propy-wind';
 import { useInsets } from './insets';
 import { usePropyTheme } from './theme';
 
@@ -16,7 +16,7 @@ export interface HeaderProps extends Omit<BoxProps, "left" | "right"> {
   centerTitle?: boolean;
   /** add top safe-area padding (default true) */
   safeTop?: boolean;
-  color?: string;
+  color?: ColorValue;
 }
 
 export function Header({ title, subtitle, titleProps, onBack, backIcon, left, right, centerTitle, safeTop = true, color, bg, ...rest }: HeaderProps) {
@@ -24,11 +24,11 @@ export function Header({ title, subtitle, titleProps, onBack, backIcon, left, ri
   const insets = useInsets();
   const fg = color ?? t.text;
   const back = onBack ? (
-    <TouchableBox hitSlop={10} onPress={onBack} p={1}>{backIcon ?? <Text fontSize={24} color={fg}>‹</Text>}</TouchableBox>
+    <TouchableBox hitSlop={10} onPress={onBack} p="1">{backIcon ?? <Text fontSize={24} color={fg}>‹</Text>}</TouchableBox>
   ) : null;
   return (
-    <Box bg={bg ?? t.surface} px={4} pb={3} style={{ paddingTop: (safeTop ? insets.top : 0) + 12 }} {...rest}>
-      <Row itemsCenter gap={3} minH="40px">
+    <Box bg={bg ?? t.surface} px="4" pb="3" style={{ paddingTop: (safeTop ? insets.top : 0) + 12 }} {...rest}>
+      <Row itemsCenter gap="3" minH="40px">
         {back}{left}
         <Box flex1 itemsCenter={centerTitle}>
           {title ? <Text bold fontSize={18} color={fg} numberOfLines={1} {...titleProps}>{title}</Text> : null}

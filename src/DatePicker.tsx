@@ -16,7 +16,7 @@ type Shared = Pick<CalendarProps, 'minDate' | 'maxDate' | 'firstDayOfWeek' | 'mo
 function Field({ text, placeholder, error, disabled, icon, onPress }: { text?: string; placeholder: string; error?: string; disabled?: boolean; icon?: React.ReactNode; onPress: () => void }) {
   const t = usePropyTheme();
   return (
-    <TouchableBox disabled={disabled} onPress={onPress} flexRow itemsCenter justifyBetween px={4} py={4} rounded={`${t.radius}px` as any}
+    <TouchableBox disabled={disabled} onPress={onPress} flexRow itemsCenter justifyBetween px="4" py="4" rounded={`${t.radius}px` as any}
       bg={error ? t.errorBg : t.inputBg} border={1} borderColor={error ? t.danger : t.inputBg} opacity={disabled ? 0.5 : 1}>
       <Text fontSize={13} color={text ? t.text : t.placeholder}>{text || placeholder}</Text>
       {icon ?? <Text color={t.muted}>📅</Text>}
@@ -28,8 +28,8 @@ function Sheet({ open, onClose, children }: { open: boolean; onClose: () => void
   const t = usePropyTheme();
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
-      <TouchableBox activeOpacity={1} flex1 bg="rgba(0,0,0,0.4)" justifyCenter px={5} onPress={onClose}>
-        <TouchableBox activeOpacity={1} bg={t.surface} rounded="2xl" p={4}>{children}</TouchableBox>
+      <TouchableBox activeOpacity={1} flex1 bg="rgba(0,0,0,0.4)" justifyCenter px="5" onPress={onClose}>
+        <TouchableBox activeOpacity={1} bg={t.surface} rounded="2xl" p="4">{children}</TouchableBox>
       </TouchableBox>
     </Modal>
   );
@@ -42,7 +42,7 @@ export function DatePicker({ value, onChange, label, required, placeholder = 'Se
   const t = usePropyTheme();
   const [open, setOpen] = useState(false);
   return (
-    <Col gap={1.5}>
+    <Col gap="1.5">
       {label ? <Label label={label} required={required} /> : null}
       <Field text={value ? format(value) : ''} placeholder={placeholder} error={error} disabled={disabled} icon={icon} onPress={() => setOpen(true)} />
       {error ? <Text fontSize={11} color={t.danger}>{error}</Text> : null}
@@ -78,13 +78,13 @@ export function DateRangePicker({ value, onChange, label, required, placeholder 
   };
   const text = value.start ? `${format(value.start)}${value.end ? ` – ${format(value.end)}` : ''}` : '';
   return (
-    <Col gap={1.5}>
+    <Col gap="1.5">
       {label ? <Label label={label} required={required} /> : null}
       <Field text={text} placeholder={placeholder} error={error} disabled={disabled} icon={icon} onPress={() => { setDraft(value); setOpen(true); }} />
       {error ? <Text fontSize={11} color={t.danger}>{error}</Text> : null}
       <Sheet open={open} onClose={() => setOpen(false)}>
         <Calendar {...cal} selected={[draft.start, draft.end]} onDayPress={press} />
-        <Row gap={3} mt={4}>
+        <Row gap="3" mt="4">
           <Box flex1><Button title={clearLabel} variant="outline" onPress={() => setDraft({ start: null, end: null })} /></Box>
           <Box flex1><Button title={applyLabel} disabled={!draft.start} onPress={() => { onChange(draft.end ? draft : { start: draft.start, end: draft.start }); setOpen(false); }} /></Box>
         </Row>

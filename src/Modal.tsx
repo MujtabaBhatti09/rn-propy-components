@@ -1,6 +1,7 @@
+import { resolveColor } from 'rn-propy-wind';
 import React from 'react';
 import { Modal as RNModal, Pressable, StyleSheet } from 'react-native';
-import { Box, BoxProps, Col, Row, Text } from 'rn-propy-wind';
+import { Box, BoxProps, Col, Row, Text, type ColorValue } from 'rn-propy-wind';
 import { Button, ButtonVariant } from './Button';
 import { usePropyTheme } from './theme';
 
@@ -11,7 +12,7 @@ export interface ModalProps extends BoxProps {
   dismissOnBackdrop?: boolean;
   position?: 'center' | 'bottom';
   animation?: 'fade' | 'slide' | 'none';
-  backdropColor?: string;
+  backdropColor?: ColorValue;
   children?: React.ReactNode;
 }
 
@@ -22,8 +23,8 @@ export function Modal({ visible, onClose, dismissOnBackdrop = true, position = '
   return (
     <RNModal visible={visible} transparent statusBarTranslucent animationType={animation} onRequestClose={onClose}>
       <Box flex1 justifyCenter={!bottom} justifyEnd={bottom} px={bottom ? 0 : 5}>
-        <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: backdropColor }]} onPress={dismissOnBackdrop ? onClose : undefined} />
-        <Box bg={t.surface} rounded={bottom ? undefined : '2xl'} roundedT={bottom ? '3xl' : undefined} p={5} {...card}>{children}</Box>
+        <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: resolveColor(backdropColor) }]} onPress={dismissOnBackdrop ? onClose : undefined} />
+        <Box bg={t.surface} rounded={bottom ? undefined : '2xl'} roundedT={bottom ? '3xl' : undefined} p="5" {...card}>{children}</Box>
       </Box>
     </RNModal>
   );
@@ -49,14 +50,14 @@ export function Dialog({ title, description, icon, actions = [], vertical, child
   const Btns = vertical ? Col : Row;
   return (
     <Modal {...(modal as ModalProps)}>
-      <Col itemsCenter gap={3}>
+      <Col itemsCenter gap="3">
         {icon}
         {title ? <Text bold fontSize={18} textCenter color={t.text}>{title}</Text> : null}
         {lines.map((l, i) => <Text key={i} fontSize={14} textCenter color={t.muted}>{l}</Text>)}
         {children}
       </Col>
       {actions.length ? (
-        <Btns gap={3} mt={5}>
+        <Btns gap="3" mt="5">
           {actions.map((a, i) => <Box key={i} flex1={!vertical}><Button title={a.label} variant={a.variant ?? (i === actions.length - 1 ? 'primary' : 'outline')} loading={a.loading} onPress={a.onPress} /></Box>)}
         </Btns>
       ) : null}

@@ -17,7 +17,7 @@ export function OvalOverlay({ detected, widthRatio = 0.72, aspect = 1.3, label, 
     <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
       <View style={{ width: w + big * 2, height: h + big * 2, borderRadius: (w + big * 2) / 2, borderWidth: big, borderColor: SHADE, transform: [{ scaleY: (h + big * 2) / (w + big * 2) }], position: 'absolute' }} />
       <View style={{ width: w, height: h, borderRadius: w, borderWidth: 3, borderColor: detected ? activeColor ?? t.success : 'rgba(255,255,255,0.85)' }} />
-      {label ? <Text absolute style={{ bottom: (height - h) / 2 - 48 }} color="white" bold textCenter px={8}>{label}</Text> : null}
+      {label ? <Text absolute style={{ bottom: (height - h) / 2 - 48 }} color="white" bold textCenter px="8">{label}</Text> : null}
     </View>
   );
 }
@@ -42,7 +42,7 @@ export function CardFrameOverlay({ aligned, progress = 0, widthRatio = 0.85, asp
         <View style={{ flex: 1, backgroundColor: SHADE }} />
       </View>
       <View style={{ flex: 1, backgroundColor: SHADE, alignItems: 'center', paddingTop: 32 }}>
-        {label ? <Text color="white" bold textCenter px={8}>{label}</Text> : null}
+        {label ? <Text color="white" bold textCenter px="8">{label}</Text> : null}
       </View>
     </View>
   );

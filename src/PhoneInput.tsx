@@ -31,15 +31,15 @@ export function PhoneInput({ value, onChange, countries = DEFAULT_COUNTRIES, lab
   const t = usePropyTheme();
   const opts: SelectOption<string>[] = countries.map((c) => ({ label: `${c.name} (${c.code})`, value: c.code }));
   return (
-    <Col gap={1.5}>
+    <Col gap="1.5">
       {label ? <Label label={label} required={required} /> : null}
-      <Row gap={2} itemsCenter>
+      <Row gap="2" itemsCenter>
         <Col w="110px">
           {countries.length > 1 ? (
             <Select options={opts} value={value.countryCode} disabled={disabled} searchable
               onChange={(code) => onChange({ ...value, countryCode: code })} />
           ) : (
-            <Text px={3} py={4} rounded={`${t.radius}px` as any} bg={t.inputBg} textCenter color={t.text}>{countries[0]?.code}</Text>
+            <Text px="3" py="4" rounded={`${t.radius}px` as any} bg={t.inputBg} textCenter color={t.text}>{countries[0]?.code}</Text>
           )}
         </Col>
         <TextInput value={value.number} editable={!disabled} keyboardType="phone-pad" maxLength={maxLength} placeholder={placeholder}

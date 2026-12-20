@@ -33,14 +33,14 @@ export function Screen({ children, scroll = true, keyboard, keyboardOffset, head
     <ScrollBox flex1 keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
       refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={t.primary} colors={[t.primary]} /> : undefined}
       contentContainerStyle={{ flexGrow: 1, paddingBottom: stickyBottom ? 16 : (safeBottom ? insets.bottom : 0) + 16 }} {...scrollProps}>
-      <Box px={4} pt={4} gap={4} {...contentProps}>{children}</Box>
+      <Box px="4" pt="4" gap="4" {...contentProps}>{children}</Box>
     </ScrollBox>
-  ) : <Box flex1 px={4} pt={4} {...contentProps}>{children}</Box>;
+  ) : <Box flex1 px="4" pt="4" {...contentProps}>{children}</Box>;
   const body = (
     <Box flex1 bg={bg ?? t.surface} style={{ paddingTop: safeTop ? insets.top : 0 }}>
       {header}
       {content}
-      {stickyBottom ? <Box px={4} pt={3} style={{ paddingBottom: (safeBottom ? insets.bottom : 0) + 12 }}>{stickyBottom}</Box> : null}
+      {stickyBottom ? <Box px="4" pt="3" style={{ paddingBottom: (safeBottom ? insets.bottom : 0) + 12 }}>{stickyBottom}</Box> : null}
     </Box>
   );
   return keyboard ? <KeyboardView offset={keyboardOffset}>{body}</KeyboardView> : body;

@@ -37,11 +37,11 @@ export function Button({ title, variant = 'primary', size = 'md', leftIcon, righ
     !i ? null : React.isValidElement(i) ? i : <Image source={i as ImageSourcePropType} style={{ width: 20, height: 20 }} resizeMode="contain" />;
   const off = disabled || loading;
   return (
-    <TouchableBox activeOpacity={0.8} disabled={off} flexRow itemsCenter justifyCenter gap={2}
+    <TouchableBox activeOpacity={0.8} disabled={off} flexRow itemsCenter justifyCenter gap="2"
       py={s.py} px={s.px} rounded={`${t.radius}px` as any} bg={c.bg} border={1.5} borderColor={c.border}
       opacity={off ? 0.5 : 1} {...(fullWidth ? { w: '100%' } : {})} {...rest}>
       {loading ? <ActivityIndicator size="small" color={c.fg} /> : (
-        <Row itemsCenter justifyCenter gap={2} flexShrink>
+        <Row itemsCenter justifyCenter gap="2" flexShrink>
           {icon(leftIcon)}
           <Text numberOfLines={1} fontSize={s.fs} lineHeight={Math.ceil(s.fs * 1.4)} semibold color={c.fg}
             fontFamily={t.boldFontFamily} {...textProps}>{title}</Text>

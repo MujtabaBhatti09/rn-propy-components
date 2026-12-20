@@ -56,7 +56,7 @@ export const BottomSheet = forwardRef<BottomSheetHandle, BottomSheetProps>(funct
         <Pressable style={StyleSheet.absoluteFill} onPress={api.close} /></Animated.View> : null}
       <Animated.View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: Math.min(maxHeight, H), transform: [{ translateY: y }] }}>
         <Box flex1 bg={t.surface} roundedT="3xl" shadow="xl">
-          <Box {...pan.panHandlers} py={3} itemsCenter>
+          <Box {...pan.panHandlers} py="3" itemsCenter>
             {renderHandle ? renderHandle() : <Box w="44px" h="5px" rounded="full" bg={t.border} />}
           </Box>
           <Box flex1>{children}</Box>

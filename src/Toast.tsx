@@ -54,7 +54,7 @@ export function ToastProvider({ children, position = 'top', max = 3, defaultDura
   return (
     <Ctx.Provider value={api}>
       {children}
-      <Box absolute pointerEvents="box-none" style={{ left: 12, right: 12, ...(position === 'top' ? { top: insets.top + 8 } : { bottom: insets.bottom + 16 }) }} gap={2}>
+      <Box absolute pointerEvents="box-none" style={{ left: 12, right: 12, ...(position === 'top' ? { top: insets.top + 8 } : { bottom: insets.bottom + 16 }) }} gap="2">
         {items.map((it) => <ToastCard key={it.id} item={it} position={position} onDone={() => hide(it.id)} />)}
       </Box>
     </Ctx.Provider>
@@ -84,11 +84,11 @@ function ToastCard({ item, position, onDone }: { item: Item; position: 'top' | '
     <Animated.View {...pan.panHandlers} style={{ transform: [{ translateY: y }], opacity: op }}>
       <Row bg={t.surface} rounded="xl" shadow="lg" overflow="hidden" itemsCenter>
         <Box w="5px" selfStretch bg={color} />
-        <Col flex1 px={3.5} py={3} gap={0.5}>
+        <Col flex1 px="3.5" py="3" gap="0.5">
           {item.title ? <Text bold fontSize={14} color={t.text}>{item.title}</Text> : null}
           <Text fontSize={13} color={t.muted}>{item.message}</Text>
         </Col>
-        {item.action ? <TouchableBox px={3} onPress={() => { item.action!.onPress(); out(); }}><Text bold color={color}>{item.action.label}</Text></TouchableBox> : null}
+        {item.action ? <TouchableBox px="3" onPress={() => { item.action!.onPress(); out(); }}><Text bold color={color}>{item.action.label}</Text></TouchableBox> : null}
       </Row>
     </Animated.View>
   );

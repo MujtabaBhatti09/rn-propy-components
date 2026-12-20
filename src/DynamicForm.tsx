@@ -38,9 +38,9 @@ export function DynamicForm({ fields, values, onChange, errors = {}, renderField
       onChangeText={set} keyboardType={kb} password={f.type === 'password'} multiline={f.type === 'textarea'} error={errors[f.key]} />;
   };
   return (
-    <Col w="100%" gap={4}>
+    <Col w="100%" gap="4">
       {groups.map((g, i) => Array.isArray(g)
-        ? <Row key={i} gap={3}>{g.map((f) => <Box key={(f as any).key} flex1>{one(f as any)}</Box>)}</Row>
+        ? <Row key={i} gap="3">{g.map((f) => <Box key={(f as any).key} flex1>{one(f as any)}</Box>)}</Row>
         : 'heading' in g ? <Text key={i} bold fontSize={18} color={t.text}>{g.heading}</Text>
         : <Box key={g.key}>{one(g)}</Box>)}
     </Col>

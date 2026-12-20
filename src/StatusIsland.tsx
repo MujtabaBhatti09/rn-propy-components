@@ -42,7 +42,7 @@ export function StatusIsland({ type, message, autoHideMs = 3500, onHide, icon }:
   const dot = { offline: t.danger, slow: t.warning, error: t.danger, success: t.success, info: t.primary, loading: t.primary }[shown];
   return (
     <Animated.View pointerEvents="none" style={{ position: 'absolute', top: insets.top + 6, alignSelf: 'center', zIndex: 9999, transform: [{ translateY: y }] }}>
-      <Row bg="#000" rounded="full" px={4} py={2.5} itemsCenter gap={2} shadow="lg">
+      <Row bg="#000" rounded="full" px="4" py="2.5" itemsCenter gap="2" shadow="lg">
         {icon ?? (shown === 'loading' || shown === 'slow' ? <ActivityIndicator size="small" color={dot} /> : <Row w="8px" h="8px" rounded="full" bg={dot} />)}
         <Text color="white" fontSize={13} semibold>{message ?? DEFAULT_MSG[shown]}</Text>
       </Row>

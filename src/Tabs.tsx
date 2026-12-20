@@ -41,9 +41,9 @@ export function Tabs({ tabs, activeTab, onChangeTab, variant = 'underline' }: Ta
         {tabs.map((tab) => {
           const active = tab.id === activeTab;
           return (
-            <TouchableBox key={tab.id} onLayout={onLayout(tab.id)} onPress={() => onChangeTab(tab.id)} px={4} py={pill ? 2 : 3} flexRow itemsCenter gap={1.5}>
+            <TouchableBox key={tab.id} onLayout={onLayout(tab.id)} onPress={() => onChangeTab(tab.id)} px="4" py={pill ? 2 : 3} flexRow itemsCenter gap="1.5">
               <Text fontSize={13} semibold={active} color={active ? (pill ? 'white' : t.primary) : t.muted}>{tab.label}</Text>
-              {tab.badge ? <Box px={1.5} rounded="full" bg={t.danger}><Text fontSize={10} color="white" bold>{tab.badge}</Text></Box> : null}
+              {tab.badge ? <Box px="1.5" rounded="full" bg={t.danger}><Text fontSize={10} color="white" bold>{tab.badge}</Text></Box> : null}
             </TouchableBox>
           );
         })}

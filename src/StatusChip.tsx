@@ -7,7 +7,8 @@ const DEFAULT_MAP: Record<string, BadgeVariant> = {
 };
 
 export interface StatusChipProps extends Omit<BadgeProps, 'text' | 'variant'> {
-  status: string;
+  /** Common words autocomplete; any string works. */
+  status: '  Pending' | ' Approved' | ' Completed' | ' Rejected' | 'In Process' | 'Fee Unpaid' | (string & {});
   /** override / extend the status → variant mapping (keys lowercase) */
   map?: Record<string, BadgeVariant>;
 }

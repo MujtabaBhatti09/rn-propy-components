@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import { Box, Row } from 'rn-propy-wind';
+import { Box, Row, type ColorValue } from 'rn-propy-wind';
 import { usePropyTheme } from './theme';
 
 export interface CarouselProps<T> {
@@ -15,8 +15,8 @@ export interface CarouselProps<T> {
   /** wrap back to the first item */
   loop?: boolean;
   pagination?: boolean | 'dots' | 'bars';
-  activeDotColor?: string;
-  dotColor?: string;
+  activeDotColor?: ColorValue;
+  dotColor?: ColorValue;
   onIndexChange?: (i: number) => void;
 }
 
@@ -47,7 +47,7 @@ export function Carousel<T>({ data, renderItem, height = 200, itemWidth, gap = 0
   };
   const active = activeDotColor ?? t.primary;
   return (
-    <Box onLayout={(e: LayoutChangeEvent) => setW(e.nativeEvent.layout.width)} gap={3}>
+    <Box onLayout={(e: LayoutChangeEvent) => setW(e.nativeEvent.layout.width)} gap="3">
       {w > 0 ? (
         <FlatList ref={ref} data={data} horizontal showsHorizontalScrollIndicator={false} keyExtractor={(_, i) => String(i)}
           snapToInterval={step} decelerationRate="fast" disableIntervalMomentum
@@ -58,7 +58,7 @@ export function Carousel<T>({ data, renderItem, height = 200, itemWidth, gap = 0
           renderItem={({ item, index: i }) => <Box w={`${iw}px`} h={`${height}px`}>{renderItem(item, i)}</Box>} />
       ) : <Box h={`${height}px`} />}
       {pagination && data.length > 1 ? (
-        <Row justifyCenter gap={1.5}>
+        <Row justifyCenter gap="1.5">
           {data.map((_, i) => (
             <Box key={i} h={pagination === 'bars' ? '4px' : '7px'} w={i === index ? (pagination === 'bars' ? '24px' : '18px') : (pagination === 'bars' ? '12px' : '7px')}
               rounded="full" bg={i === index ? active : dotColor} />

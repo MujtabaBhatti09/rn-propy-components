@@ -38,10 +38,10 @@ export function FloatingBubble({ actions, icon, size = 56, initial, snapToEdge =
   return (
     <Animated.View {...pan.panHandlers} style={{ position: 'absolute', left: pos.x, top: pos.y, zIndex: 999 }}>
       {open ? (
-        <Col absolute style={{ bottom: size + 8, [leftSide ? 'left' : 'right']: 0 }} bg="rgba(20,20,20,0.92)" rounded="2xl" p={2} gap={1} minW="180px">
+        <Col absolute style={{ bottom: size + 8, [leftSide ? 'left' : 'right']: 0 }} bg="rgba(20,20,20,0.92)" rounded="2xl" p="2" gap="1" minW="180px">
           {actions.map((a) => (
-            <TouchableBox key={a.key} onPress={() => { setOpen(false); a.onPress(); }} px={3} py={2.5} rounded="lg">
-              <Row itemsCenter gap={2.5}>{a.icon}<Text color="white" fontSize={13}>{a.label}</Text></Row>
+            <TouchableBox key={a.key} onPress={() => { setOpen(false); a.onPress(); }} px="3" py="2.5" rounded="lg">
+              <Row itemsCenter gap="2.5">{a.icon}<Text color="white" fontSize={13}>{a.label}</Text></Row>
             </TouchableBox>
           ))}
         </Col>

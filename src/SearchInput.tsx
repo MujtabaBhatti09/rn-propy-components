@@ -18,8 +18,8 @@ export interface SearchInputProps extends BoxProps {
 export function SearchInput({ value, onChangeText, placeholder = 'Search', icon, iconBg, clearable = true, inputProps, ...rest }: SearchInputProps) {
   const t = usePropyTheme();
   return (
-    <Row itemsCenter gap={3} py={2.5} px={3.5} rounded={`${t.radius + 4}px` as any} bg={t.surface} shadow="sm" {...rest}>
-      {icon ? <Box p={2.5} rounded="full" bg={iconBg ?? t.primary}>{icon}</Box> : null}
+    <Row itemsCenter gap="3" py="2.5" px="3.5" rounded={`${t.radius + 4}px` as any} bg={t.surface} shadow="sm" {...rest}>
+      {icon ? <Box p="2.5" rounded="full" bg={iconBg ?? t.primary}>{icon}</Box> : null}
       <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={t.placeholder}
         returnKeyType="search" allowFontScaling={false}
         style={{ flex: 1, fontSize: 14, color: t.text, paddingVertical: 0, includeFontPadding: false, fontFamily: t.fontFamily }} {...inputProps} />

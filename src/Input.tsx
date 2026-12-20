@@ -34,9 +34,9 @@ export const Input = forwardRef<React.ComponentRef<typeof TextInput>, InputProps
   const t = usePropyTheme();
   const [visible, setVisible] = useState(false);
   return (
-    <Box w="100%" gap={1.5} {...containerProps}>
+    <Box w="100%" gap="1.5" {...containerProps}>
       {label ? <Label label={label} required={required} hint={hint} /> : null}
-      <Box flexRow itemsCenter={!multiline} gap={3} px={4} py={multiline ? 3 : 2.5} rounded={`${t.radius}px` as any}
+      <Box flexRow itemsCenter={!multiline} gap="3" px="4" py={multiline ? 3 : 2.5} rounded={`${t.radius}px` as any}
         bg={error ? t.errorBg : disabled ? '#EFEFEF' : t.inputBg} border={1} borderColor={error ? t.danger : t.inputBg} {...fieldProps}>
         {left}
         <TextInput

@@ -28,15 +28,15 @@ export function OptionSelect(props: OptionSelectProps) {
       {options.map((o) => {
         const sel = isSel(o.value), off = disabled || o.disabled;
         return (
-          <TouchableBox key={o.value} disabled={off} activeOpacity={0.8} onPress={() => press(o.value)} p={4} rounded="2xl" border={2}
+          <TouchableBox key={o.value} disabled={off} activeOpacity={0.8} onPress={() => press(o.value)} p="4" rounded="2xl" border={2}
             bg={sel ? t.primaryLight : t.surface} borderColor={sel ? t.primary : t.border} opacity={off ? 0.5 : 1}>
-            <Row gap={3} itemsCenter={!o.description}>
+            <Row gap="3" itemsCenter={!o.description}>
               <Box w="20px" h="20px" border={2} itemsCenter justifyCenter style={{ borderRadius: type === 'radio' ? 10 : 6 }}
                 bg={sel ? t.primary : t.surface} borderColor={sel ? t.primary : t.border}>
                 {sel ? (type === 'radio' ? <Box w="8px" h="8px" rounded="full" bg="white" /> : <Text color="white" bold fontSize={11}>✓</Text>) : null}
               </Box>
               {o.icon}
-              <Col flex1 gap={0.5}>
+              <Col flex1 gap="0.5">
                 <Text bold fontSize={13} color={t.text}>{o.title}</Text>
                 {o.description ? <Text fontSize={11} color={t.muted}>{o.description}</Text> : null}
               </Col>

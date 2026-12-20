@@ -23,7 +23,7 @@ export interface BadgeProps extends BoxProps {
 export function Badge({ text, variant = 'success', icon, textProps, ...rest }: BadgeProps) {
   const v = VARIANTS[variant];
   return (
-    <Box flexRow itemsCenter gap={1.5} py={1} px={3} rounded="full" bg={v.bg}
+    <Box flexRow itemsCenter gap="1.5" py="1" px="3" rounded="full" bg={v.bg}
       border={v.border ? 1 : 0} borderColor={v.border} selfStart {...rest}>
       {icon}
       <Text fontSize={10} bold color={v.fg} numberOfLines={2} flexShrink {...textProps}>{text}</Text>

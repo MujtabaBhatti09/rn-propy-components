@@ -33,7 +33,8 @@
     "dist",
     "docs",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "SKILL.md"
   ],
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts --clean --external react-native --external rn-propy-wind --external react-native-safe-area-context --external react-native-linear-gradient",

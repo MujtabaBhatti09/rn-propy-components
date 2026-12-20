@@ -1,13 +1,13 @@
 import React from 'react';
-import { Box, BoxProps, Text } from 'rn-propy-wind';
+import { Box, BoxProps, Text, type ColorValue } from 'rn-propy-wind';
 
 export interface StarRatingProps extends BoxProps {
   /** e.g. 3.5 */
   rating: number;
   maxStars?: number;
   starSize?: number;
-  activeColor?: string;
-  inactiveColor?: string;
+  activeColor?: ColorValue;
+  inactiveColor?: ColorValue;
   spacing?: number;
 }
 

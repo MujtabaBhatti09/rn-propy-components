@@ -32,10 +32,10 @@ export function OtpInput({ length = 6, value, onChange, onComplete, label, requi
     if (clean.length === length) { onComplete?.(clean); ref.current?.blur(); }
   };
   return (
-    <Col gap={2}>
+    <Col gap="2">
       {label ? <Label label={label} required={required} /> : null}
       <TouchableBox activeOpacity={1} onPress={() => ref.current?.focus()}>
-        <Row gap={2} justifyBetween>
+        <Row gap="2" justifyBetween>
           {Array.from({ length }, (_, i) => {
             const active = focused && (i === code.length || (i === length - 1 && code.length === length));
             const ch = code[i];

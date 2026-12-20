@@ -7,7 +7,7 @@ Paging carousel with autoplay and pagination (FlatList, no Reanimated).
 ## Usage
 
 ```tsx
-<Carousel data={banners} height={180} autoPlay pagination="dots|bars" renderItem={b => <SmartImage source={b.url} style={{flex:1,borderRadius:16}}/>} itemWidth={300} gap={12} />
+<Carousel data={banners} height={180} autoPlay pagination="dots|bars" renderItem={b => <SmartImage source={b.url} style={{flex:1,borderRadius:16}}/>} itemWidth={300} gap="12" />
 ```
 
 ## Props
