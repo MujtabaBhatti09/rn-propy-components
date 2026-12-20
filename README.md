@@ -12,7 +12,21 @@ Every colour comes from one theme. Wrap your app once:
   <ToastProvider><PermissionProvider can={p => perms.includes(p)}><App/></PermissionProvider></ToastProvider>
 </PropyThemeProvider>
 ```
-Keys: `primary primaryLight danger success warning text muted placeholder surface inputBg border errorBg fontFamily boldFontFamily radius`.
+Keys: `primary primaryLight danger success warning text muted placeholder surface inputBg border errorBg fontFamily boldFontFamily radius badgeVariants`.
+
+### Badge variants
+Built in: `primary secondary success warning danger info neutral`. Add your own by name and use them anywhere below the provider:
+```tsx
+const BADGE_VARIANTS = {
+  vip: { bg: 'violet.600', fg: 'white' },
+  draft: { bg: 'white', fg: 'slate.700', border: 'slate.300' },
+};
+
+<PropyThemeProvider theme={{ badgeVariants: BADGE_VARIANTS }}>…</PropyThemeProvider>
+
+<Badge text="VIP" variant="vip" />   <StatusChip status="Draft" map={{ draft: 'draft' }} />
+```
+Colours take wind tokens or any colour string. Registering a built-in name (`success`) restyles it.
 
 > rn-propy-wind note: numeric `w/h/size` are spacing **tokens** (`w="20"` = 80px). Use `"20px"` for raw pixels.
 

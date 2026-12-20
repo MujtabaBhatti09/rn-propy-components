@@ -18,7 +18,7 @@
 | `right` | `React.ReactNode` |  |  |  |
 | `children` | `React.ReactNode` |  |  | extra content under the header (attendance times, stats) |
 
-Also accepts all props of `Omit<CardProps, 'children'>` (rn-propy-wind style props: `bg`, `p`, `m`, `rounded`, `shadow`, …).
+Also accepts all props of `Omit<CardProps, 'children' | 'right'>` (rn-propy-wind style props: `bg`, `p`, `m`, `rounded`, `shadow`, …).
 
 Source: [`src/Cards.tsx`](../src/Cards.tsx)
 

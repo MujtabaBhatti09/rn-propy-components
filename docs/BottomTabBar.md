@@ -15,8 +15,8 @@
 | `items` | `BottomTabItem[]` | yes |  |  |
 | `activeKey` | `string` | yes |  |  |
 | `onPress` | `(key: string) => void` | yes |  |  |
-| `activeColor` | `string` |  |  |  |
-| `inactiveColor` | `string` |  |  |  |
+| `activeColor` | `ColorValue` |  |  |  |
+| `inactiveColor` | `ColorValue` |  |  |  |
 | `floating` | `boolean` |  |  | floating rounded bar instead of edge-to-edge |
 | `centerAction` | `{ icon: React.ReactNode; onPress: () => void }` |  |  | big centre button (e.g. camera / scan) |
 

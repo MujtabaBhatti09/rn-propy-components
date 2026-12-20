@@ -1,4 +1,5 @@
 import React, { createContext, useContext } from 'react';
+import type { BadgeVariantStyle } from './Badge';
 
 export interface PropyTheme {
   primary: string;
@@ -16,6 +17,8 @@ export interface PropyTheme {
   fontFamily?: string;
   boldFontFamily?: string;
   radius: number;
+  /** Your own Badge variants by name: { vip: { bg: 'violet.600', fg: 'white' } }. Use with <Badge variant="vip" />. */
+  badgeVariants?: Record<string, BadgeVariantStyle>;
 }
 
 export const defaultTheme: PropyTheme = {
@@ -29,7 +32,8 @@ const Ctx = createContext<PropyTheme>(defaultTheme);
 /** Wrap your app once to re-brand every component: <PropyThemeProvider theme={{ primary: '#0a7' }}> */
 export function PropyThemeProvider({ theme, children }: { theme?: Partial<PropyTheme>; children: React.ReactNode }) {
   const parent = useContext(Ctx);
-  return <Ctx.Provider value={{ ...parent, ...theme }}>{children}</Ctx.Provider>;
+  const badgeVariants = { ...parent.badgeVariants, ...theme?.badgeVariants };
+  return <Ctx.Provider value={{ ...parent, ...theme, badgeVariants }}>{children}</Ctx.Provider>;
 }
 
 export const usePropyTheme = () => useContext(Ctx);

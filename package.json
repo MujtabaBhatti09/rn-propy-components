@@ -1,6 +1,6 @@
 {
   "name": "rn-propy-components",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pre-made, theme-free UI components built only on rn-propy-wind (no Reanimated).",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

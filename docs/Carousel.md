@@ -23,8 +23,8 @@ Paging carousel with autoplay and pagination (FlatList, no Reanimated).
 | `autoPlayInterval` | `number` |  | `3500` |  |
 | `loop` | `boolean` |  | `true` | wrap back to the first item |
 | `pagination` | `boolean \| 'dots' \| 'bars'` |  | `'dots'` |  |
-| `activeDotColor` | `string` |  |  |  |
-| `dotColor` | `string` |  | `'#D1D5DB'` |  |
+| `activeDotColor` | `ColorValue` |  |  |  |
+| `dotColor` | `ColorValue` |  | `'#D1D5DB'` |  |
 | `onIndexChange` | `(i: number) => void` |  |  |  |
 
 Source: [`src/Carousel.tsx`](../src/Carousel.tsx)

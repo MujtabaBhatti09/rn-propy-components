@@ -23,7 +23,7 @@ Optional peers: `react-native-safe-area-context` (insets) and `react-native-line
 
 - Inputs are **controlled**: `value` + `onChangeText` / `onChange`.
 - **Button `variant`** is `primary`, `primaryLight`, `secondary`, `outline`, `outlineDark`, `danger`, `gray` or `ghost`. **`size`** is `sm`, `md` or `lg`. Use `leftIcon`/`rightIcon` for icons, plus `loading` and `fullWidth`.
-- **Badge `variant`** is `success`, `danger`, `warning`, `info`, `neutral` or `successLight`. **`StatusChip status="Approved"`** maps common words to colours automatically.
+- **Badge `variant`** is `primary`, `secondary`, `success`, `warning`, `danger`, `info` or `neutral`. Custom variants are registered by name in `PropyThemeProvider theme={{ badgeVariants: { vip: { bg: 'violet.600', fg: 'white' } } }}` and used as `variant="vip"`. **`StatusChip status="Approved"`** maps common words to colours automatically.
 - **Toast:** `toast.success('Saved')` or `useToast()`. Types are `success`, `error`, `info` and `warning`.
 - **`Screen`** handles safe area, keyboard, scrolling, pull-to-refresh (`refreshing` / `onRefresh`) and `stickyBottom`. Don't nest another ScrollView inside it.
 - Colour props accept rn-propy-wind tokens (`color="blue.600"`). Spacing tokens are strings (`gap="3"`).

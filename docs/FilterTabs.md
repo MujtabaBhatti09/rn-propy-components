@@ -18,7 +18,7 @@ Horizontally scrolling pill filters.
 | `activeTab` | `T` | yes |  |  |
 | `onTabChange` | `(tab: T) => void` | yes |  |  |
 | `getLabel` | `(tab: T) => string` |  | `(t) => t` | display label (e.g. translation) |
-| `activeColor` | `string` |  | `'orange.500'` |  |
+| `activeColor` | `ColorValue` |  | `'orange.500'` |  |
 
 Source: [`src/FilterTabs.tsx`](../src/FilterTabs.tsx)
 

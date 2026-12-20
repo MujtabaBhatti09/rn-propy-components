@@ -18,7 +18,7 @@ Full-screen swipeable image viewer with counter and dots.
 | `visible` | `boolean` | yes |  |  |
 | `onClose` | `() => void` | yes |  |  |
 | `initialIndex` | `number` |  | `0` |  |
-| `backgroundColor` | `string` |  | `'rgba(0` |  |
+| `backgroundColor` | `ColorValue` |  | `'rgba(0` |  |
 
 Source: [`src/LightBox.tsx`](../src/LightBox.tsx)
 

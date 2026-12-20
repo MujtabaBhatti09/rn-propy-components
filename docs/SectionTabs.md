@@ -18,7 +18,7 @@ Equal-width tabs with an underline on the active one.
 | `activeTab` | `T` | yes |  |  |
 | `onTabChange` | `(tab: T) => void` | yes |  |  |
 | `getLabel` | `(tab: T) => string` |  | `(t) => t` |  |
-| `activeColor` | `string` |  | `'orange.500'` |  |
+| `activeColor` | `ColorValue` |  | `'orange.500'` |  |
 
 Source: [`src/SectionTabs.tsx`](../src/SectionTabs.tsx)
 

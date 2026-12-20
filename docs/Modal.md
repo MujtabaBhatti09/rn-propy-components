@@ -19,7 +19,7 @@ Backdrop + card. Base for every dialog.
 | `dismissOnBackdrop` | `boolean` |  | `true` | tap backdrop to close (default true) |
 | `position` | `'center' \| 'bottom'` |  | `'center'` |  |
 | `animation` | `'fade' \| 'slide' \| 'none'` |  | `'fade'` |  |
-| `backdropColor` | `string` |  | `'rgba(0` |  |
+| `backdropColor` | `ColorValue` |  | `'rgba(0` |  |
 | `children` | `React.ReactNode` |  |  |  |
 
 Also accepts all props of `BoxProps` (rn-propy-wind style props: `bg`, `p`, `m`, `rounded`, `shadow`, …).

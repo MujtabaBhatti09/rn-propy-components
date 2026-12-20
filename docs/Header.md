@@ -21,7 +21,7 @@
 | `right` | `React.ReactNode` |  |  |  |
 | `centerTitle` | `boolean` |  |  | center the title (iOS style) |
 | `safeTop` | `boolean` |  | `true` | add top safe-area padding (default true) |
-| `color` | `string` |  |  |  |
+| `color` | `ColorValue` |  |  |  |
 
 Also accepts all props of `Omit<BoxProps, "left" | "right">` (rn-propy-wind style props: `bg`, `p`, `m`, `rounded`, `shadow`, …).
 

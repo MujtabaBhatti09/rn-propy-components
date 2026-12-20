@@ -16,7 +16,7 @@
 | `value` | `T` | yes |  |  |
 | `selected` | `boolean` | yes |  |  |
 | `onChange` | `(value: T) => void` | yes |  |  |
-| `color` | `string` |  | `'green.500'` |  |
+| `color` | `ColorValue` |  | `'green.500'` |  |
 | `size` | `number` |  | `18` |  |
 
 Source: [`src/Radio.tsx`](../src/Radio.tsx)

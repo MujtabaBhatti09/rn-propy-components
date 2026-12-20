@@ -15,7 +15,7 @@
 | `options` | `{ label: string; value: T }[]` | yes |  |  |
 | `value` | `T` |  |  |  |
 | `onChange` | `(value: T) => void` | yes |  |  |
-| `color` | `string` |  |  |  |
+| `color` | `ColorValue` |  |  |  |
 
 Source: [`src/Radio.tsx`](../src/Radio.tsx)
 

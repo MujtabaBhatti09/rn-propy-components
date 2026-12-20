@@ -5,6 +5,7 @@
 ## Usage
 
 ```tsx
+<Badge text="VIP" variant="vip" />   <StatusChip status="Draft" map={{ draft: 'draft' }} />
 <Badge text="New" variant="success" />   <StatusChip status="Approved" />
 ```
 
@@ -13,7 +14,7 @@
 | Prop | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `text` | `string` | yes |  |  |
-| `variant` | `BadgeVariant` |  | `'success'` |  |
+| `variant` | `BadgeVariant` |  | `'success'` | Built-in variant, or a custom one registered in `PropyThemeProvider` under `badgeVariants`. |
 | `icon` | `React.ReactNode` |  |  | node rendered before the text (icon, dot…) |
 | `textProps` | `TextComponentProps` |  |  |  |
 

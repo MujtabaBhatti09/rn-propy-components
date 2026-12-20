@@ -14,8 +14,8 @@
 |---|---|---|---|---|
 | `value` | `number` | yes |  | 0..1 |
 | `height` | `number` |  | `8` |  |
-| `color` | `string` |  |  |  |
-| `trackColor` | `string` |  |  |  |
+| `color` | `ColorValue` |  |  |  |
+| `trackColor` | `ColorValue` |  |  |  |
 | `animated` | `boolean` |  | `true` |  |
 | `label` | `string` |  |  |  |
 | `showPercent` | `boolean` |  |  |  |

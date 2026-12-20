@@ -19,7 +19,7 @@ Ticket with perforated divider, detail rows, total and optional QR.
 | `rows` | `{ label: string; value: React.ReactNode }[]` | yes |  |  |
 | `total` | `{ label: string; value: React.ReactNode }` |  |  |  |
 | `qr` | `React.ReactNode` |  |  | QR / barcode element |
-| `notchColor` | `string` |  |  |  |
+| `notchColor` | `ColorValue` |  |  |  |
 
 Also accepts all props of `Omit<CardProps, 'children'>` (rn-propy-wind style props: `bg`, `p`, `m`, `rounded`, `shadow`, …).
 
