@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2019", "module": "ESNext", "moduleResolution": "Bundler", "lib": ["ES2019"],
+    "jsx": "react-native", "declaration": true, "esModuleInterop": true, "skipLibCheck": true,
+    "strict": true, "noEmit": true,
+    "paths": { "rn-propy-wind": ["../rn-propy-wind/dist/index.d.ts"] }
+  },
+  "include": ["src"]
+}
